@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Set up project structure",
+      "status": "in_progress",
+      "priority": "medium",
+      "createdAt": "2026-02-04T12:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Build tasks list UI",
+      "status": "todo",
+      "priority": "low",
+      "createdAt": "2026-02-04T13:00:00.000Z"
+    },
+    {
+      "id": "9198",
+      "title": "new",
+      "status": "todo",
+      "priority": "medium",
+      "createdAt": "2026-02-05T19:38:24.944Z"
+    },
+    {
+      "id": "015d",
+      "title": "gym",
+      "status": "in_progress",
+      "priority": "low",
+      "createdAt": "2026-02-05T20:05:51.294Z"
+    }
+  ]
+}

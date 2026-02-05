@@ -1,0 +1,19 @@
+<mat-sidenav-container class="shell">
+  <mat-sidenav mode="side" opened>
+    <div class="nav-title">Dashboard</div>
+
+    <a mat-list-item routerLink="/tasks" routerLinkActive="active">Tasks</a>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar>
+      <span>Angular Admin</span>
+      <span class="spacer"></span>
+      <button mat-button type="button" (click)="logout()">Logout</button>
+    </mat-toolbar>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

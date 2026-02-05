@@ -1,0 +1,73 @@
+<h1>Tasks</h1>
+
+<div class="toolbar">
+  <button mat-raised-button type="button" (click)="openCreateDialog()">Add Task</button>
+</div>
+
+<ng-container *ngIf="tasks$ | async as tasks; else loading">
+  <p *ngIf="tasks.length === 0">No tasks found.</p>
+
+  <table
+    mat-table
+    [dataSource]="tasks"
+    *ngIf="tasks.length > 0"
+    class="mat-elevation-z1 full-width"
+  >
+    <!-- Title -->
+    <ng-container matColumnDef="title">
+      <th mat-header-cell *matHeaderCellDef>Title</th>
+      <td mat-cell *matCellDef="let t">{{ t.title }}</td>
+    </ng-container>
+
+    <!-- Status -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let t">
+        <mat-chip-set>
+          <mat-chip>{{ t.status }}</mat-chip>
+        </mat-chip-set>
+      </td>
+    </ng-container>
+
+    <!-- Priority -->
+    <ng-container matColumnDef="priority">
+      <th mat-header-cell *matHeaderCellDef>Priority</th>
+      <td mat-cell *matCellDef="let t">
+        <mat-chip-set>
+          <mat-chip>{{ t.priority }}</mat-chip>
+        </mat-chip-set>
+      </td>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let t" class="actions">
+  <button
+    mat-icon-button
+    type="button"
+    (click)="openEditDialog(t)"
+    aria-label="Edit task"
+  >
+    <mat-icon>edit</mat-icon>
+  </button>
+
+  <button
+    mat-icon-button
+    type="button"
+    (click)="deleteTask(t.id)"
+    aria-label="Delete task"
+  >
+    <mat-icon>delete</mat-icon>
+  </button>
+</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+</ng-container>
+
+<ng-template #loading>
+  <p>Loading...</p>
+</ng-template>

@@ -1,0 +1,17 @@
+.full-width {
+  width: 100%;
+  
+}
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+.actions {
+  width: 96px;
+  text-align: right;
+
+  button + button {
+    margin-left: 4px;
+  }
+}
